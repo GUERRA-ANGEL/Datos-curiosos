@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10">
+  <Identity Name="DatosCuriosos"
+            Publisher="CN=Developer"
+            Version="1.0.0.0" />
+  
+  <Properties>
+    <DisplayName>Datos Curiosos PWA</DisplayName>
+    <PublisherDisplayName>Developer</PublisherDisplayName>
+    <Description>PWA con widget de datos curiosos diarios</Description>
+    <Logo>StoreLogo.png</Logo>
+  </Properties>
+  
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22000.0" />
+  </Dependencies>
+  
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+  
+  <Applications>
+  <Application Id="App"
+         Executable="$targetnametoken$.exe"
+         EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+          DisplayName="Datos Curiosos"
+          Square150x150Logo="Square150x150Logo.png"
+          Square44x44Logo="Square44x44Logo.png"
+          Description="Datos curiosos diarios con widget"
+          BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Wide310x150Logo.png"/>
+        <uap:SplashScreen Image="SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.widgets">
+          <uap:Widget>
+            <uap:WidgetId>DatoCuriosoWidget</uap:WidgetId>
+            <uap:DisplayName>Dato Curioso del Día</uap:DisplayName>
+            <uap:StartPage>index.html</uap:StartPage>
+          </uap:Widget>
+        </uap:Extension>
+      </Extensions>
+      
+      <!-- Declaración de widget para Windows 11 -->
+      <uap3:Extension Category="windows.appWidget">
+        <uap3:AppWidget>
+          <uap3:HostId>Windows.Widget</uap3:HostId>
+          <uap3:DisplayName>Dato Curioso del Día</uap3:DisplayName>
+          <uap3:Description>Widget que muestra un dato curioso diario con opciones para guardar y actualizar</uap3:Description>
+          <uap3:Square150x150Logo>Square150x150Logo.png</uap3:Square150x150Logo>
+          <uap3:BackgroundColor>transparent</uap3:BackgroundColor>
+          <uap3:EntryPoint>pwa/widgets/daily-fact-template.json</uap3:EntryPoint>
+          <uap3:DataPath>pwa/widgets/daily-fact-data.json</uap3:DataPath>
+        </uap3:AppWidget>
+      </uap3:Extension>
+      <!-- Protocolo para abrir la PWA -->
+      <uap:Extension Category="windows.protocol">
+        <uap:Protocol Name="datos-curiosos">
+          <uap:DisplayName>Datos Curiosos</uap:DisplayName>
+        </uap:Protocol>
+      </uap:Extension>
+    </Application>
+  </Applications>
+  
+  <!-- Capacidades necesarias para widgets -->
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <uap:Capability Name="webApplication" />
+  </Capabilities>
+</Package>
