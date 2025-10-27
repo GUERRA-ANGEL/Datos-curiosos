@@ -1,0 +1,42 @@
+{
+  "name": "Datos Curiosos", // Nombre completo de la aplicación
+  "short_name": "DatosCuriosos", // Nombre corto que aparece en la pantalla de inicio
+  "description": "Descubre datos curiosos e interesantes todos los días", // Descripción breve de la app
+  "start_url": "/", // URL que se abrirá al iniciar la aplicación
+  "display": "standalone", // Modo de visualización tipo app nativa sin barra del navegador
+  "background_color": "#f5f7fa", // Color de fondo mostrado mientras carga la app
+  "theme_color": "#4a6fa5", // Color principal de la barra de estado
+  "orientation": "portrait", // Orientación vertical
+  "icons": [ // Lista de íconos usados por la app
+    {
+      "src": "icon-192.svg", // Ruta del ícono de 192x192 píxeles
+      "sizes": "192x192", // Tamaño declarado del ícono
+      "type": "image/svg+xml" // Tipo de archivo del ícono
+    },
+    {
+      "src": "icon-512.png", // Ruta del ícono de 512x512 píxeles
+      "sizes": "512x512", // Tamaño declarado del ícono
+      "type": "image/png" // Tipo de archivo del ícono
+    }
+  ],
+  "categories": ["education", "entertainment"] // Categorías que describen la app
+}
+
+
+
+EJECUCIÓN
+PS C:\Users\52775\OneDrive\Documentos\PWA_efemerides\pwa>
+
+COMANDO
+npx http-server -p 8000
+
+
+
+
+# Servir la PWA (desde la carpeta pwa)
+cd 'C:\Users\52775\OneDrive\Documentos\PWA_efemerides\pwa'
+npx http-server -p 8000
+
+# Iniciar el servidor de sincronización (si no está ya corriendo)
+cd 'C:\Users\52775\OneDrive\Documentos\PWA_efemerides\pwa'
+npm start
